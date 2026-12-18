@@ -1,0 +1,80 @@
+{
+  "project": "DUSTWATCH MARS",
+  "artifact_schema_version": 1,
+  "exporter_version": "1.0.0",
+  "generated_utc": "2026-12-18T18:26:25.541681+00:00",
+  "application_mode": "historical_validation_replay",
+  "martian_year": "MY30",
+  "split": "validation",
+  "locked_test_years_opened": false,
+  "locked_test_years": [
+    "MY31",
+    "MY32",
+    "MY33"
+  ],
+  "target_variable": "cdod610",
+  "target_units": "Pa/Pa",
+  "target_description": "9.3 micrometre absorption column dust optical depth normalized to 610 Pa",
+  "source_file": "griddedcdod_MY30_v2-0.nc",
+  "source_dataset_version": "2-0",
+  "source_instruments_year_level": "THEMIS + MCS",
+  "source_global_title": "Gridded column dust optical depth (CDOD) for MY30 produced using iterative weighted binning (IWB). Observations are from the Mars Reconnaissance Orbiter/Mars Climate Sounder and the Mars Odyssey/Thermal Emission Imaging System. Values are provided for the CDOD (in absorption at 9.3 micron wavelength) normalized to the reference pressure level of 610 Pa, as well as for the non-normalized CDOD (i.e. the total optical depth down to the local grid point surface -see Appendix B of Montabone et al., 2015, for details).",
+  "grid_shape": [
+    36,
+    60
+  ],
+  "issue_time_count": 669,
+  "horizons_sols": [
+    3,
+    5
+  ],
+  "maximum_input_age_sols": 3,
+  "baseline": "persistence_latest_causal_input",
+  "prediction_definition": "Latest causally available input CDOD at the same native grid cell; identical persistence prediction field for each horizon, evaluated under each horizon's distinct valid-pair mask.",
+  "metrics": {
+    "3": {
+      "baseline": "persistence_latest_causal_input",
+      "max_input_age_sols": 3.0,
+      "issue_times_total": 669,
+      "issue_times_with_samples": 664,
+      "zero_sample_issue_times": 5,
+      "valid_issue_cell_pairs": 1236397,
+      "mean_issue_time_area_coverage_percent": 88.79543635522961,
+      "pooled_area_weighted_mae": 0.024954787389044424,
+      "pooled_area_weighted_rmse": 0.0382382381218828,
+      "pooled_area_weighted_smape_percent": 20.488739352727873,
+      "pooled_area_weighted_bias": -5.704085892610697e-05,
+      "mean_issue_time_area_weighted_mae": 0.02450438975259028,
+      "mean_issue_time_area_weighted_rmse": 0.035520029494745475,
+      "mean_issue_time_area_weighted_smape_percent": 20.533135691860718
+    },
+    "5": {
+      "baseline": "persistence_latest_causal_input",
+      "max_input_age_sols": 3.0,
+      "issue_times_total": 669,
+      "issue_times_with_samples": 663,
+      "zero_sample_issue_times": 6,
+      "valid_issue_cell_pairs": 1241898,
+      "mean_issue_time_area_coverage_percent": 89.37776315280317,
+      "pooled_area_weighted_mae": 0.02653306321600459,
+      "pooled_area_weighted_rmse": 0.040309429601445006,
+      "pooled_area_weighted_smape_percent": 21.527061299319644,
+      "pooled_area_weighted_bias": -0.00024858493731598,
+      "mean_issue_time_area_weighted_mae": 0.026038469719219488,
+      "mean_issue_time_area_weighted_rmse": 0.03732921643345225,
+      "mean_issue_time_area_weighted_smape_percent": 21.569951535064806
+    }
+  },
+  "scientific_notes": [
+    "This application is a retrospective MY30 validation replay, not a live Mars forecast service.",
+    "Predictions are from the persistence baseline; no machine-learning model has been trained or deployed yet.",
+    "Targets are retrospective IWB CDOD estimates, not instantaneous ground truth.",
+    "The future-only target mask assumes centred IWB temporal support and does not prove actual spacecraft downlink availability.",
+    "Native MY30 grid is retained; no regridding, interpolation, gap filling or spatial smoothing is applied.",
+    "Retrieval target uncertainty is not the same as calibrated predictive uncertainty; this application does not claim calibrated forecast probabilities.",
+    "Instrument provenance is at Martian-year level only, not per grid cell."
+  ],
+  "bundle_file": "validation_replay.npz",
+  "bundle_bytes": 13564899,
+  "bundle_sha256": "40091a5031f4941e8064761d3ac8927be518f72d1dedcd0873329858cee03fcf"
+}

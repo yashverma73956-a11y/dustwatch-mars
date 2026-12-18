@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "export_status": "EXPORTED_MY30_VALIDATION_PREDICTIONS",
+  "created_utc": "2026-12-18T20:24:57.897710+00:00",
+  "martian_year": "MY30",
+  "split": "validation",
+  "grid_shape": [
+    36,
+    60
+  ],
+  "forecast_horizons_sols": [
+    3,
+    5
+  ],
+  "maximum_input_age_sols": 3.0,
+  "feature_count": 19,
+  "feature_names": [
+    "input_cdod610",
+    "input_uncertainty",
+    "input_reliability",
+    "log1p_observation_count",
+    "input_cdodtw_sols",
+    "input_age_since_support_sols",
+    "input_age_since_nominal_sols",
+    "lag1_input_cdod610",
+    "lag1_delta_cdod610_per_sol",
+    "lag1_input_age_since_support_sols",
+    "lag1_available",
+    "latitude_deg",
+    "sin_latitude",
+    "sin_longitude",
+    "cos_longitude",
+    "sin_issue_ls",
+    "cos_issue_ls",
+    "sin_target_ls",
+    "cos_target_ls"
+  ],
+  "candidate": "XGBoost sensitivity model excluding MY27",
+  "training_years": [
+    "MY25",
+    "MY26",
+    "MY28",
+    "MY29"
+  ],
+  "validation_year": "MY30",
+  "xgboost_version": "3.4.1",
+  "model_hashes": {
+    "3": "037d8793d8f7c9ede490bf3192fb79c0805fa3141f5c1c55ad2b8c9856257249",
+    "5": "f36bf646db7ae191e0ab9903ad8d1bf4bc9aa97de027252ef9e542a906a835c9"
+  },
+  "model_freeze_manifest_sha256": "d6035ca85984a6aff04938ddf31c8197849bebb9cf74978aafa67f9886bcd844",
+  "validation_replay_npz_sha256": "40091a5031f4941e8064761d3ac8927be518f72d1dedcd0873329858cee03fcf",
+  "validation_replay_metadata_sha256": "a68f321e6711794c0cc0549ddd225608c8babafc4cedd0dac399f2807bcf22b6",
+  "validation_metrics": {
+    "3": {
+      "pooled_area_weighted_mae": 0.023335734637419135,
+      "pooled_area_weighted_rmse": 0.03671921342631254,
+      "pooled_area_weighted_smape_percent": 18.528031867602316,
+      "persistence_pooled_area_weighted_mae": 0.024954787389044424,
+      "persistence_pooled_area_weighted_rmse": 0.0382382381218828,
+      "persistence_pooled_area_weighted_smape_percent": 20.488739352727873,
+      "mae_skill_vs_persistence": 0.06487944482893415,
+      "rmse_skill_vs_persistence": 0.03972527946314974,
+      "valid_issue_cell_pairs": 1236397.0,
+      "mean_issue_time_area_coverage_percent": 88.79543635522964
+    },
+    "5": {
+      "pooled_area_weighted_mae": 0.026118147629767653,
+      "pooled_area_weighted_rmse": 0.04083083230728736,
+      "pooled_area_weighted_smape_percent": 20.350898273429785,
+      "persistence_pooled_area_weighted_mae": 0.02653306321600459,
+      "persistence_pooled_area_weighted_rmse": 0.040309429601445006,
+      "persistence_pooled_area_weighted_smape_percent": 21.527061299319644,
+      "mae_skill_vs_persistence": 0.015637681290664562,
+      "rmse_skill_vs_persistence": -0.012935005803794919,
+      "valid_issue_cell_pairs": 1241898.0,
+      "mean_issue_time_area_coverage_percent": 89.3777631528033
+    }
+  },
+  "recomputed_prediction_metrics": {
+    "3": {
+      "valid_issue_cell_pairs": 1236397,
+      "negative_raw_predictions_clipped_to_zero": 15,
+      "pooled_area_weighted_mae": 0.023335734637419135,
+      "pooled_area_weighted_rmse": 0.03671921342631254,
+      "pooled_area_weighted_smape_percent": 18.528031867602316,
+      "pooled_area_weighted_bias": 0.003954715774282567
+    },
+    "5": {
+      "valid_issue_cell_pairs": 1241898,
+      "negative_raw_predictions_clipped_to_zero": 1,
+      "pooled_area_weighted_mae": 0.026118147629767653,
+      "pooled_area_weighted_rmse": 0.04083083230728736,
+      "pooled_area_weighted_smape_percent": 20.350898273429785,
+      "pooled_area_weighted_bias": 0.005550764186148859
+    }
+  },
+  "locked_test_evaluation": {
+    "status": "COMPLETED_ONE_TIME_LOCKED_TEST",
+    "test_years": [
+      "MY31",
+      "MY32",
+      "MY33"
+    ],
+    "test_prediction_arrays_embedded": false,
+    "equal_year_aggregate_metrics": {
+      "3": {
+        "xgb_mae": 0.023991108086699024,
+        "xgb_rmse": 0.04369305540000217,
+        "persistence_mae": 0.025132225176362374,
+        "persistence_rmse": 0.04502193995651429,
+        "mae_skill_vs_persistence": 0.045404538661248606,
+        "rmse_skill_vs_persistence": 0.029516377077390632,
+        "valid_issue_cell_pairs": 3717139
+      },
+      "5": {
+        "xgb_mae": 0.02720869811315827,
+        "xgb_rmse": 0.048944854970126406,
+        "persistence_mae": 0.02789575768168234,
+        "persistence_rmse": 0.04979179536853663,
+        "mae_skill_vs_persistence": 0.024629536016339326,
+        "rmse_skill_vs_persistence": 0.017009637675073797,
+        "valid_issue_cell_pairs": 3763726
+      }
+    },
+    "by_year_metrics": [
+      {
+        "martian_year": "MY31",
+        "horizon_sols": 3,
+        "xgb_mae": 0.02477943817271266,
+        "persistence_mae": 0.027063753129110482,
+        "mae_skill_vs_persistence": 0.08440495837736384,
+        "mean_issue_time_area_coverage_percent": 89.96696789888748,
+        "source_dataset_version": "2-0"
+      },
+      {
+        "martian_year": "MY31",
+        "horizon_sols": 5,
+        "xgb_mae": 0.027763505572072272,
+        "persistence_mae": 0.029474780942647816,
+        "mae_skill_vs_persistence": 0.05805896823814749,
+        "mean_issue_time_area_coverage_percent": 90.93071910049015,
+        "source_dataset_version": "2-0"
+      },
+      {
+        "martian_year": "MY32",
+        "horizon_sols": 3,
+        "xgb_mae": 0.02526728993027208,
+        "persistence_mae": 0.027358420968445513,
+        "mae_skill_vs_persistence": 0.07643463928657612,
+        "mean_issue_time_area_coverage_percent": 89.372637471085,
+        "source_dataset_version": "2-0"
+      },
+      {
+        "martian_year": "MY32",
+        "horizon_sols": 5,
+        "xgb_mae": 0.02792031522247418,
+        "persistence_mae": 0.03029037574113049,
+        "mae_skill_vs_persistence": 0.07824467213320407,
+        "mean_issue_time_area_coverage_percent": 90.46925498015347,
+        "source_dataset_version": "2-0"
+      },
+      {
+        "martian_year": "MY33",
+        "horizon_sols": 3,
+        "xgb_mae": 0.021926596157112326,
+        "persistence_mae": 0.020974501431531116,
+        "mae_skill_vs_persistence": -0.04539296100501922,
+        "mean_issue_time_area_coverage_percent": 87.8233611544331,
+        "source_dataset_version": "2-1"
+      },
+      {
+        "martian_year": "MY33",
+        "horizon_sols": 5,
+        "xgb_mae": 0.025942273544928358,
+        "persistence_mae": 0.02392211636126871,
+        "mae_skill_vs_persistence": -0.08444726014837056,
+        "mean_issue_time_area_coverage_percent": 90.19189599168557,
+        "source_dataset_version": "2-1"
+      }
+    ],
+    "evaluation_manifest_sha256": "842b344ca6b78996031cc10b975f2087ede110182a1d557bf950f2ee58184ce4",
+    "protocol": "Frozen candidate; no retraining, feature changes or hyperparameter selection after locked test access."
+  },
+  "scientific_notes": [
+    "The map arrays exported here are MY30 validation predictions only; no MY31-MY33 prediction arrays are embedded.",
+    "MY31-MY33 results are included only as summary metrics from the completed one-time locked-test report.",
+    "This is retrospective validation against LMD IWB retrieval estimates, not an operational Mars forecast.",
+    "The future-only target mask relies on the centred IWB temporal-support approximation and does not prove actual spacecraft downlink availability.",
+    "MY33 uses dataset version 2.1 with different retrieval weighting from the version 2.0 years; the observed degradation is reported without post-test tuning.",
+    "XGBoost outputs are clipped at zero because CDOD is non-negative; predictive uncertainty is not calibrated.",
+    "Instrument provenance is recorded at Martian-year level, not per grid cell."
+  ],
+  "prediction_archive_sha256": "b2f958ec65f2a44316fb099e7df370901f5993ca0aa6bdfc22619597861b8e8a"
+}

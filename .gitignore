@@ -1,0 +1,57 @@
+﻿# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+# Build outputs
+build/
+dist/
+node_modules/
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Large scientific source and processed datasets
+/data/raw/
+/data/processed/
+# Keep only the core research evidence in Git.
+# All other reports, diagnostics and generated plots stay local.
+reports/*
+!reports/experiment_design/
+reports/experiment_design/*
+!reports/experiment_design/experiment_split_manifest.json
+!reports/models/
+reports/models/*
+!reports/models/xgboost_sensitivity_excluding_MY27/
+reports/models/xgboost_sensitivity_excluding_MY27/*
+!reports/models/xgboost_sensitivity_excluding_MY27/xgboost_validation_summary.csv
+!reports/models/locked_test_xgboost_excluding_MY27/
+reports/models/locked_test_xgboost_excluding_MY27/*
+!reports/models/locked_test_xgboost_excluding_MY27/locked_test_summary.csv
+!reports/models/locked_test_xgboost_excluding_MY27/locked_test_by_year.csv
+!reports/models/locked_test_xgboost_excluding_MY27/locked_test_by_season.csv
+!reports/models/locked_test_xgboost_excluding_MY27/locked_test_by_issue_time.csv
+!reports/models/locked_test_xgboost_excluding_MY27/locked_test_evaluation_manifest.json
+# Operating system and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Logs and temporary files
+*.log
+*.tmp
+# Local backups and obsolete model artifacts
+*.bak
+/models/xgboost/
+# Older root-level frontend copies; active UI is under app/static/
+/app.js
+/index.html
+/styles.css

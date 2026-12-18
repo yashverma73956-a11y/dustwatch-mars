@@ -1,0 +1,46 @@
+{
+  "project": "DUSTWATCH MARS",
+  "evaluator_version": "1.0.0",
+  "completed_utc": "2026-12-18T19:59:36.202716+00:00",
+  "evaluation_status": "COMPLETED_ONE_TIME_LOCKED_TEST",
+  "candidate": "MY27-excluded XGBoost; no retraining after MY30 validation",
+  "training_years": [
+    "MY25",
+    "MY26",
+    "MY28",
+    "MY29"
+  ],
+  "validation_year": "MY30",
+  "test_years_opened": [
+    "MY31",
+    "MY32",
+    "MY33"
+  ],
+  "forecast_horizons_sols": [
+    3,
+    5
+  ],
+  "maximum_input_age_sols": 3.0,
+  "model_freeze_manifest": "models\\xgboost_sensitivity_excluding_MY27\\MODEL_FREEZE_MANIFEST.json",
+  "frozen_model_hashes": {
+    "3": "037d8793d8f7c9ede490bf3192fb79c0805fa3141f5c1c55ad2b8c9856257249",
+    "5": "f36bf646db7ae191e0ab9903ad8d1bf4bc9aa97de027252ef9e542a906a835c9"
+  },
+  "outputs": [
+    "reports\\models\\locked_test_xgboost_excluding_MY27\\locked_test_by_year.csv",
+    "reports\\models\\locked_test_xgboost_excluding_MY27\\locked_test_by_issue_time.csv",
+    "reports\\models\\locked_test_xgboost_excluding_MY27\\locked_test_by_season.csv",
+    "reports\\models\\locked_test_xgboost_excluding_MY27\\locked_test_summary.csv",
+    "reports\\models\\locked_test_xgboost_excluding_MY27\\locked_test_predictions.npz"
+  ],
+  "scientific_notes": [
+    "This is retrospective evaluation against observation-only LMD IWB targets, not operational forecast skill.",
+    "The test target support uses the centred IWB-window approximation recorded in the causal sample pipeline.",
+    "XGBoost predictions are clipped at zero because CDOD is non-negative; clipping is a physical-bound constraint, not uncertainty calibration.",
+    "Area-weighted metrics are reported separately for each Martian year; summary metrics give each test year equal weight.",
+    "Training samples and issue-time/grid-cell pairs are correlated and are not independent sample counts.",
+    "MY33 is dataset version 2.1 and has different retrieval weighting from the preceding version 2.0 years.",
+    "No calibrated dust-event probability or operational storm warning is produced.",
+    "No retraining, hyperparameter tuning or feature selection is allowed using these locked-test results."
+  ]
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111c">
+  <meta name="description" content="DUSTWATCH MARS — a research dashboard for frozen XGBoost and persistence forecasts of Martian dust optical depth.">
+  <title>DUSTWATCH MARS | Dust Intelligence Console</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="DUSTWATCH MARS home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><b>DUSTWATCH</b><small>MARS ATMOSPHERIC INTELLIGENCE</small></span>
+      </a>
+      <div class="top-meta">
+        <span class="live-dot"></span><span id="service-state">CONNECTING TO VALIDATION REPLAY</span>
+        <span class="top-divider"></span><span>RESEARCH BUILD 1.2</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-row">
+        <div>
+          <div class="eyebrow">PLANETARY ATMOSPHERE / DUST OPTICAL DEPTH</div>
+          <h1>Dust intelligence <em>console</em></h1>
+          <p class="hero-copy">A retrospective MY30 validation replay using a frozen, MY27-excluded XGBoost candidate, compared with a causal persistence baseline.</p>
+        </div>
+        <div class="mission-stamp"><span>VALIDATION REPLAY</span><b>MY30</b><small>ARCHIVED DATA · NOT LIVE</small></div>
+      </section>
+
+      <section class="notice" id="status-notice">
+        <div class="notice-icon">i</div>
+        <div><b>Research validation application — not an operational Mars forecast</b><p>The maps show MY30 validation predictions only. MY31–MY33 are represented only by locked-test summary metrics; their prediction arrays are not embedded in this application. XGBoost beats persistence in two of the three test years at both horizons, but underperforms in MY33.</p></div>
+      </section>
+
+      <section class="metric-grid" id="metric-grid" aria-label="Independent test performance summary">
+        <article class="metric-card"><span>+3 SOL · LOCKED-TEST MAE</span><strong id="mae3">—</strong><small id="mae3-detail">XGBoost vs persistence</small></article>
+        <article class="metric-card"><span>+3 SOL · LOCKED-TEST RMSE</span><strong id="rmse3">—</strong><small id="rmse3-detail">XGBoost vs persistence</small></article>
+        <article class="metric-card"><span>+5 SOL · LOCKED-TEST MAE</span><strong id="mae5">—</strong><small id="mae5-detail">XGBoost vs persistence</small></article>
+        <article class="metric-card"><span>+5 SOL · LOCKED-TEST RMSE</span><strong id="rmse5">—</strong><small id="rmse5-detail">XGBoost vs persistence</small></article>
+      </section>
+
+      <section class="workspace">
+        <div class="panel map-panel">
+          <div class="panel-head">
+            <div><div class="eyebrow">01 / SPATIAL REPLAY</div><h2>Global CDOD field</h2></div>
+            <div class="view-controls">
+              <div class="segmented" role="group" aria-label="Forecast horizon">
+                <button class="active" id="h3-btn" data-h="3">+3 SOL</button>
+                <button id="h5-btn" data-h="5">+5 SOL</button>
+              </div>
+              <select id="map-mode" aria-label="Map layer">
+                <option value="xgboost">XGBoost forecast</option>
+                <option value="persistence">Persistence baseline</option>
+                <option value="observed">Retrospective target</option>
+                <option value="error">XGBoost absolute error</option>
+                <option value="persistence_error">Persistence absolute error</option>
+              </select>
+            </div>
+          </div>
+          <div class="map-toolbar"><span id="map-heading">XGBOOST FORECAST</span><span id="grid-info">NATIVE GRID · —</span></div>
+          <div class="coverage-warning" id="coverage-warning" role="status" hidden></div>
+          <div class="map-wrap"><canvas id="map-canvas" width="1080" height="510" aria-label="Native Martian latitude-longitude CDOD grid"></canvas><div id="map-empty" class="map-empty">Waiting for MY30 model prediction export…</div></div>
+          <div class="legend-row"><span id="legend-min">0.00</span><div class="legend-gradient" id="legend-gradient"></div><span id="legend-max">2.00</span><small id="legend-unit">CDOD · Pa/Pa</small></div>
+          <div class="map-caption"><span>LATITUDE ↑ NORTH</span><span>LONGITUDE → EAST · 0°–360°</span><span>GREY = NOT A VALID PAIR</span></div>
+        </div>
+
+        <aside class="panel control-panel">
+          <div class="eyebrow">02 / TIME CONTROL</div><h2>Replay controller</h2>
+          <div class="sol-block"><span>ISSUE SOL</span><strong id="issue-sol">—</strong><small id="issue-ls">Ls —</small></div>
+          <label for="issue-range">Select archived issue time</label>
+          <div class="range-control">
+            <input id="issue-range" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Archived issue time index">
+            <div class="range-meta"><span id="issue-position">ISSUE — / —</span><span id="issue-coverage">—% AREA COVERAGE</span></div>
+          </div>
+          <div class="control-buttons"><button id="prev-btn" class="secondary" disabled>← Previous</button><button id="next-btn" class="secondary" disabled>Next →</button></div>
+          <button id="play-btn" class="primary" disabled>▶ PLAY REPLAY</button>
+          <div class="readout-grid">
+            <div><span>TARGET SOL</span><b id="target-sol">—</b></div>
+            <div><span>TARGET Ls</span><b id="target-ls">—</b></div>
+            <div><span>VALID CELLS</span><b id="valid-cells">—</b></div>
+            <div><span>AREA COVERAGE</span><b id="coverage">—</b></div>
+            <div><span>MEAN INPUT AGE</span><b id="input-age">—</b></div>
+            <div><span>GRID</span><b id="grid-shape">—</b></div>
+          </div>
+          <div class="baseline-note"><b>Forecast definitions</b><p><strong>XGBoost:</strong> frozen MY27-excluded model using 19 causal features. <strong>Persistence:</strong> latest causal CDOD input at the same native grid cell. Both are evaluated on the same valid-pair mask.</p></div>
+        </aside>
+      </section>
+
+      <section class="panel timeline-panel">
+        <div class="panel-head"><div><div class="eyebrow">03 / TEMPORAL COVERAGE</div><h2>Usable spatial coverage by issue time</h2></div><div class="timeline-stat"><b id="coverage-range">—</b><span>area coverage</span></div></div>
+        <canvas id="coverage-canvas" width="1200" height="190" aria-label="Area coverage by issue time"></canvas>
+        <div class="timeline-foot"><span>EARLIER ISSUE TIMES</span><span>Only input-fresh and wholly-future target pairs are shown</span><span>LATER ISSUE TIMES →</span></div>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="panel-head"><div><div class="eyebrow">04 / MODEL PERFORMANCE</div><h2>Validation and independent test summary</h2></div><div class="results-meta">AREA-WEIGHTED · MAE IN CDOD Pa/Pa</div></div>
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead><tr><th>Horizon</th><th>MY30 validation<br>XGBoost MAE</th><th>MY30 validation<br>persistence MAE</th><th>Validation<br>skill</th><th>MY31–MY33 test<br>XGBoost MAE</th><th>MY31–MY33 test<br>persistence MAE</th><th>Test<br>skill</th></tr></thead>
+            <tbody id="validation-results"><tr><td colspan="7">Loading verified model reports…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="subhead"><h3>Locked-test performance by Martian year</h3><span>Positive skill = lower XGBoost MAE than persistence</span></div>
+        <div class="table-wrap">
+          <table class="results-table year-table">
+            <thead><tr><th>Year</th><th>Horizon</th><th>XGBoost MAE</th><th>Persistence MAE</th><th>MAE skill</th><th>Mean area coverage</th><th>Dataset</th></tr></thead>
+            <tbody id="year-results"><tr><td colspan="7">Loading year-by-year report…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="warning-note" id="my33-warning">MY33 performance needs review: XGBoost is weaker than persistence in this year. MY33 uses dataset version 2.1 with different retrieval weighting from the preceding version 2.0 years. This is a documented limitation, not a proven cause.</div>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel method-panel"><div class="eyebrow">05 / SCIENTIFIC METHOD</div><h2>What this replay does</h2><div class="method-list"><div><b>01</b><p><strong>Causal input</strong><br>Uses the latest observation whose estimated support ends by the issue time.</p></div><div><b>02</b><p><strong>Freshness cap</strong><br>Input support age is restricted to 0–3 sols.</p></div><div><b>03</b><p><strong>Future-only target</strong><br>Target support must start after the issue time under the centred IWB-window approximation.</p></div><div><b>04</b><p><strong>Native grid</strong><br>No interpolation, regridding, gap filling or spatial smoothing is applied.</p></div><div><b>05</b><p><strong>Frozen model</strong><br>One candidate, trained on MY25, MY26, MY28 and MY29; selected on MY30; evaluated once on MY31–MY33.</p></div><div><b>06</b><p><strong>Paired comparison</strong><br>XGBoost and persistence use the same valid issue-time/grid-cell pairs.</p></div></div></article>
+        <article class="panel limitations-panel"><div class="eyebrow">06 / INTERPRETATION</div><h2>Read the result correctly</h2><ul><li>CDOD targets are retrospective IWB retrieval estimates, not instantaneous ground truth.</li><li>The temporal support approximation does not prove actual spacecraft downlink availability.</li><li>Instrument provenance is at Martian-year level, not per grid cell.</li><li>Retrieval uncertainty is not calibrated forecast uncertainty; no storm probability is produced.</li><li>MY31–MY33 test metrics are summary-only here; the map replays MY30 validation data.</li><li>MY33 underperforms persistence at both horizons; do not infer universal XGBoost superiority.</li><li>This is a research demonstration, not a live Mars forecast or mission operations system.</li></ul><div class="source-line">SOURCE PRODUCT <span id="source-info">LMD MARTIAN DUST CLIMATOLOGY · —</span></div></article>
+      </section>
+
+      <footer><div class="footer-brand">DUSTWATCH MARS <span>INDEPENDENT STUDENT RESEARCH</span></div><div>Archived validation replay · No NASA affiliation or endorsement · <a href="/api/docs" target="_blank" rel="noreferrer">API documentation ↗</a></div></footer>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

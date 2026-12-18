@@ -1,0 +1,16 @@
+# Initial scientific data pipeline (install when beginning the ML implementation)
+numpy
+pandas
+xarray
+netCDF4
+scipy
+matplotlib
+scikit-learn
+xgboost
+cartopy
+# Optional later stage for spatial deep learning:
+torch
+# Optional later stage for experiment tracking / API:
+# mlflow
+# fastapi
+# uvicorn

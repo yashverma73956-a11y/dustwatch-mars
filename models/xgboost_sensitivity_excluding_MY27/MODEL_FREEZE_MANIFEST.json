@@ -1,0 +1,86 @@
+{
+  "project": "DUSTWATCH MARS",
+  "freeze_schema_version": 1,
+  "created_utc": "2026-12-18T19:58:15.508095+00:00",
+  "status": "FROZEN_FOR_ONE_TIME_LOCKED_TEST",
+  "candidate": "XGBoost sensitivity model excluding MY27",
+  "training_years": [
+    "MY25",
+    "MY26",
+    "MY28",
+    "MY29"
+  ],
+  "validation_year": "MY30",
+  "locked_test_years": [
+    "MY31",
+    "MY32",
+    "MY33"
+  ],
+  "locked_test_years_opened_at_freeze": false,
+  "forecast_horizons_sols": [
+    3,
+    5
+  ],
+  "maximum_input_age_sols": 3.0,
+  "feature_names": [
+    "input_cdod610",
+    "input_uncertainty",
+    "input_reliability",
+    "log1p_observation_count",
+    "input_cdodtw_sols",
+    "input_age_since_support_sols",
+    "input_age_since_nominal_sols",
+    "lag1_input_cdod610",
+    "lag1_delta_cdod610_per_sol",
+    "lag1_input_age_since_support_sols",
+    "lag1_available",
+    "latitude_deg",
+    "sin_latitude",
+    "sin_longitude",
+    "cos_longitude",
+    "sin_issue_ls",
+    "cos_issue_ls",
+    "sin_target_ls",
+    "cos_target_ls"
+  ],
+  "xgboost_version": "3.4.1",
+  "model_hyperparameters": {
+    "n_estimators": 350,
+    "max_depth": 7,
+    "learning_rate": 0.04,
+    "min_child_weight": 10,
+    "subsample": 0.85,
+    "colsample_bytree": 0.9,
+    "reg_lambda": 10.0,
+    "reg_alpha": 0.1,
+    "tree_method": "hist",
+    "device": "cpu",
+    "n_jobs": 3
+  },
+  "validation_results": {
+    "3": {
+      "mae": 0.023335734637419135,
+      "persistence_mae": 0.024954787389044424,
+      "mae_skill_vs_persistence": 0.06487944482893415
+    },
+    "5": {
+      "mae": 0.026118147629767653,
+      "persistence_mae": 0.02653306321600459,
+      "mae_skill_vs_persistence": 0.015637681290664562
+    }
+  },
+  "artifact_hashes": {
+    "split_manifest_sha256": "e8fab8f56435a121f19d41380d10b4aa3daeaa1fea1886124eef3dffbc8ea6e2",
+    "training_manifest_sha256": "6bd2e89862d2785343384d5dd15a78a52f0cdfabb3a0453cc92f39d2c10b2175",
+    "validation_summary_sha256": "50b3cd7a014ad5da7355bb6d1afa189b89ad0f1d5641c63523f498a521a7d59b",
+    "model_sha256": {
+      "3": "037d8793d8f7c9ede490bf3192fb79c0805fa3141f5c1c55ad2b8c9856257249",
+      "5": "f36bf646db7ae191e0ab9903ad8d1bf4bc9aa97de027252ef9e542a906a835c9"
+    },
+    "model_bytes": {
+      "3": 4244611,
+      "5": 4308790
+    }
+  },
+  "protocol": "No retraining, hyperparameter changes, feature changes or model selection after locked test access."
+}
