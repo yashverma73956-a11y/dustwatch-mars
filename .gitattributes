@@ -1,0 +1,2 @@
+# Keep hash-verified replay metadata byte-stable across Windows and Linux.
+app/data/*.json text eol=lf
