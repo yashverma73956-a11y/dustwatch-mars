@@ -12,6 +12,10 @@ The project combines multi-year archived Mars atmospheric observations, causal t
 
 > This is a retrospective research validation application, not a live Mars forecast or mission-operations system.
 
+## Copyright and reuse
+
+DUSTWATCH MARS is shared publicly for inspection and portfolio demonstration. The original project materials remain copyrighted by the project author; this repository is not released under an open-source licence. Public GitHub access is still subject to GitHub's Terms of Service, including the right to view and fork public repositories through GitHub. See [RIGHTS.md](RIGHTS.md) for the full copyright and usage notice. Third-party datasets, software, and other materials remain subject to their respective terms.
+
 ## Research results
 
 The candidate XGBoost models were trained on MY25, MY26, MY28 and MY29, selected using MY30 validation, and evaluated once on the locked independent test years MY31–MY33.
