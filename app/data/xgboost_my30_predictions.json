@@ -50,7 +50,7 @@
   },
   "model_freeze_manifest_sha256": "d6035ca85984a6aff04938ddf31c8197849bebb9cf74978aafa67f9886bcd844",
   "validation_replay_npz_sha256": "40091a5031f4941e8064761d3ac8927be518f72d1dedcd0873329858cee03fcf",
-  "validation_replay_metadata_sha256": "2ced40833d5e9181dd6a2c2e48f54a2d4a5fd8fb35323bada08ab182c995e7e3",
+  "validation_replay_metadata_sha256": "ba18e54027918abf10b1385bdddef3d86a5ab61c9f32dd4811448b6ea6c7002e",
   "validation_metrics": {
     "3": {
       "pooled_area_weighted_mae": 0.023335734637419135,
