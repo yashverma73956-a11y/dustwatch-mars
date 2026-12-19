@@ -34,7 +34,7 @@
   "metrics": {
     "3": {
       "baseline": "persistence_latest_causal_input",
-      "max_input_age_sols": 3.0,
+      "max_input_age_sols": 3,
       "issue_times_total": 669,
       "issue_times_with_samples": 664,
       "zero_sample_issue_times": 5,
@@ -43,14 +43,14 @@
       "pooled_area_weighted_mae": 0.024954787389044424,
       "pooled_area_weighted_rmse": 0.0382382381218828,
       "pooled_area_weighted_smape_percent": 20.488739352727873,
-      "pooled_area_weighted_bias": -5.704085892610697e-05,
+      "pooled_area_weighted_bias": -0.00005704085892610697,
       "mean_issue_time_area_weighted_mae": 0.02450438975259028,
       "mean_issue_time_area_weighted_rmse": 0.035520029494745475,
       "mean_issue_time_area_weighted_smape_percent": 20.533135691860718
     },
     "5": {
       "baseline": "persistence_latest_causal_input",
-      "max_input_age_sols": 3.0,
+      "max_input_age_sols": 3,
       "issue_times_total": 669,
       "issue_times_with_samples": 663,
       "zero_sample_issue_times": 6,
@@ -67,7 +67,7 @@
   },
   "scientific_notes": [
     "This application is a retrospective MY30 validation replay, not a live Mars forecast service.",
-    "Predictions are from the persistence baseline; no machine-learning model has been trained or deployed yet.",
+    "Persistence is retained as the baseline; frozen MY30 validation predictions from the XGBoost sensitivity candidate are exported separately and served alongside persistence in the dashboard. The trained model binaries are not loaded for online inference.",
     "Targets are retrospective IWB CDOD estimates, not instantaneous ground truth.",
     "The future-only target mask assumes centred IWB temporal support and does not prove actual spacecraft downlink availability.",
     "Native MY30 grid is retained; no regridding, interpolation, gap filling or spatial smoothing is applied.",
